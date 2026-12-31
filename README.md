@@ -1,151 +1,167 @@
 # HUJI Coursework
 
-Selected work from my Electrical Engineering and Computer Science degree at the Hebrew University of Jerusalem. The 11 projects below cover systems programming, software verification, computer vision and signal processing.
+Eleven projects from my B.Sc. in Electrical Engineering and Computer Science at the Hebrew University of Jerusalem, covering systems programming, software verification, computer vision and signal processing.
 
 | Project | Tools | Focus | Files |
 |---|---|---|---|
-| [1. Stereo Mosaicing](#project-1) | Python, OpenCV | Stitch video frames into panoramas. | [Code](Image%20Processing%20-%20Ex%204%20-%20Stereo%20Mosaicing/code) · [PDF](Image%20Processing%20-%20Ex%204%20-%20Stereo%20Mosaicing/pdf/Image%20Processing%20-%20Ex%204%20-%20Stereo%20Mosaicing.pdf) · [Results](Image%20Processing%20-%20Ex%204%20-%20Stereo%20Mosaicing/results) |
+| [1. Stereo Video Mosaicing](#project-1) | Python, OpenCV | Stitch video frames into panoramas. | [Code](Image%20Processing%20-%20Ex%204%20-%20Stereo%20Mosaicing/code) · [PDF](Image%20Processing%20-%20Ex%204%20-%20Stereo%20Mosaicing/pdf/Image%20Processing%20-%20Ex%204%20-%20Stereo%20Mosaicing.pdf) · [Results](Image%20Processing%20-%20Ex%204%20-%20Stereo%20Mosaicing/results) |
 | [2. Memory Latency](#project-2) | C++, Linux | Measure the cost of random memory access. | [Code](Operating%20Systems%20-%20Ex%201%20-%20Memory%20Latency/code) · [Results](Operating%20Systems%20-%20Ex%201%20-%20Memory%20Latency/results) |
 | [3. User-Level Threads](#project-3) | C++, Linux | Schedule and switch between tasks. | [Code](Operating%20Systems%20-%20Ex%202%20-%20User-Level%20Threads/code) |
-| [4. s-Java Verifier](#project-4) | Java | Catch errors before a program runs. | [Code](Object-Oriented%20Programming%20-%20Ex%205%20-%20s-Java%20Verifier/code) · [PDF](Object-Oriented%20Programming%20-%20Ex%205%20-%20s-Java%20Verifier/pdf/Object-Oriented%20Programming%20-%20Ex%205%20-%20s-Java%20Verifier.pdf) |
+| [4. s-Java Verifier](#project-4) | Java | Check variable use, scope and method calls. | [Code](Object-Oriented%20Programming%20-%20Ex%205%20-%20s-Java%20Verifier/code) · [PDF](Object-Oriented%20Programming%20-%20Ex%205%20-%20s-Java%20Verifier/pdf/Object-Oriented%20Programming%20-%20Ex%205%20-%20s-Java%20Verifier.pdf) |
 | [5. Stable Diffusion](#project-5) | Python, PyTorch | Generate the same object in new scenes. | [Code](Image%20Processing%20-%20Ex%205%20-%20Stable%20Diffusion%20Personalization/code) · [PDF](Image%20Processing%20-%20Ex%205%20-%20Stable%20Diffusion%20Personalization/pdf/Image%20Processing%20-%20Ex%205%20-%20Stable%20Diffusion%20Personalization.pdf) |
-| [6. MapReduce](#project-6) | C++ | Split a job across several workers. | [Code](Operating%20Systems%20-%20Ex%203%20-%20MapReduce/code) |
+| [6. MapReduce](#project-6) | C++ | Run data processing tasks in parallel. | [Code](Operating%20Systems%20-%20Ex%203%20-%20MapReduce/code) |
 | [7. Image Codec](#project-7) | MATLAB | Compare image quality and file size. | [Code](Advanced%20Signal%20Processing%20-%20Ex%204%20-%20Image%20Codec/code) · [PDF](Advanced%20Signal%20Processing%20-%20Ex%204%20-%20Image%20Codec/pdf/Advanced%20Signal%20Processing%20-%20Ex%204%20-%20Image%20Codec.pdf) |
 | [8. Virtual Memory](#project-8) | C++ | Translate addresses and manage limited memory. | [Code](Operating%20Systems%20-%20Ex%204%20-%20Virtual%20Memory/code) |
 | [9. Digital Communications](#project-9) | MATLAB | Recover messages from noisy signals. | [Code](Advanced%20Signal%20Processing%20-%20Ex%203%20-%20Digital%20Communications/code) · [PDF](Advanced%20Signal%20Processing%20-%20Ex%203%20-%20Digital%20Communications/pdf/Advanced%20Signal%20Processing%20-%20Ex%203%20-%20Digital%20Communications.pdf) |
-| [10. Markov Chain](#project-10) | C | Use one model for text and a board game. | [Code](C%20and%20C%2B%2B%20Programming%20-%20Ex%203b%20-%20Generic%20Markov%20Chain/code) |
+| [10. Markov Chain](#project-10) | C | Build a reusable probability model in C. | [Code](C%20and%20C%2B%2B%20Programming%20-%20Ex%203b%20-%20Generic%20Markov%20Chain/code) |
 | [11. Circuit Measurements](#project-11) | Oscilloscope | Compare circuit measurements with theory. | [PDF](Physics%20Lab%20-%20Lab%20-%20RC%2C%20RL%20and%20RLC%20Circuit%20Measurements/pdf/Physics%20Lab%20-%20Lab%20-%20RC%2C%20RL%20and%20RLC%20Circuit%20Measurements.pdf) |
 
-[File-by-file guide and setup notes](FILES.md) · The examples below include individual and team projects.
+[File-by-file guide and setup notes](FILES.md)
 
 <a name="project-1"></a>
 
-## 1. Why does a straight path bend?
+## 1. Stereo Video Mosaicing
 
-**[Stereo Mosaicing](Image%20Processing%20-%20Ex%204%20-%20Stereo%20Mosaicing)** · Image Processing · Ex 4 · Python, OpenCV
+**Python, OpenCV, NumPy** · [Image Processing · Ex 4](Image%20Processing%20-%20Ex%204%20-%20Stereo%20Mosaicing) · Individual project
 
-![Two video sequences stitched into panoramas. The grass on the right bends sharply upward.](docs/figures/alignment.png)
+I built a pipeline that converts a camera sweep into a sequence of panoramic views. It detects corners in each frame, matches them across neighboring frames and uses RANSAC to reject matches that disagree with the estimated camera motion.
 
-I matched corners across video frames, filtered out unreliable matches with RANSAC and joined narrow strips of each frame. In the second sequence, small errors in the estimated camera rotation built up across the video. The curve in the grass shows how a local mistake can change the shape of the whole scene.
+| Input video · 2× speed | Stitched output · original speed |
+|:---:|:---:|
+| ![Camera sweep across the lawn, path and trees](docs/figures/mosaic-input.gif) | ![Panorama combining the lawn, path and trees into a single wide view](docs/figures/mosaic-result.gif) |
 
-[Source](Image%20Processing%20-%20Ex%204%20-%20Stereo%20Mosaicing/code/ex4.py) · [Report](Image%20Processing%20-%20Ex%204%20-%20Stereo%20Mosaicing/pdf/Image%20Processing%20-%20Ex%204%20-%20Stereo%20Mosaicing.pdf) · [Aligned video](Image%20Processing%20-%20Ex%204%20-%20Stereo%20Mosaicing/results/good_result.mp4) · [Drift video](Image%20Processing%20-%20Ex%204%20-%20Stereo%20Mosaicing/results/bad_result.mp4) · [↑ Overview](#huji-coursework)
+The input contains **339 frames**. After alignment, the pipeline combines narrow vertical strips from those frames into **20 panoramic views**. Changing the strip position shifts the viewpoint across the output sequence.
+
+[Source](Image%20Processing%20-%20Ex%204%20-%20Stereo%20Mosaicing/code/ex4.py) · [Report](Image%20Processing%20-%20Ex%204%20-%20Stereo%20Mosaicing/pdf/Image%20Processing%20-%20Ex%204%20-%20Stereo%20Mosaicing.pdf) · [Full-resolution output](Image%20Processing%20-%20Ex%204%20-%20Stereo%20Mosaicing/results/good_result.mp4) · [↑ Overview](#huji-coursework)
 
 <a name="project-2"></a>
 
-## 2. Same data, different speed
+## 2. Memory Access Benchmark
 
-**[Memory Latency](Operating%20Systems%20-%20Ex%201%20-%20Memory%20Latency)** · Operating Systems · Ex 1 · C++, Linux
+**C++, Linux** · [Operating Systems · Ex 1](Operating%20Systems%20-%20Ex%201%20-%20Memory%20Latency) · Team project
+
+We measured how long it took to read arrays of increasing size in sequential and random order. Repeating each measurement let us compare average access times across the processor’s cache levels.
 
 ![Random reads take longer as the data grows, while sequential reads stay near the bottom of the plot.](Operating%20Systems%20-%20Ex%201%20-%20Memory%20Latency/results/results.png)
 
-We timed two ways of reading an array: in order (orange) and at random (blue). Both were fast while the data fit in the processor’s smallest cache. As the array grew, the time for a random read rose sharply. The vertical lines mark the sizes of the processor’s different caches.
+The two access patterns took about the same time for small arrays. As the data grew beyond the fastest cache, random access time rose sharply while sequential reads remained relatively fast.
 
 [Code](Operating%20Systems%20-%20Ex%201%20-%20Memory%20Latency/code) · [Results](Operating%20Systems%20-%20Ex%201%20-%20Memory%20Latency/results) · [↑ Overview](#huji-coursework)
 
 <a name="project-3"></a>
 
-## 3. Where does a paused task pick up?
+## 3. User-Level Threading Library
 
-**[User-Level Threads](Operating%20Systems%20-%20Ex%202%20-%20User-Level%20Threads)** · Operating Systems · Ex 2 · C++, Linux
+**C++, Linux, POSIX signals** · [Operating Systems · Ex 2](Operating%20Systems%20-%20Ex%202%20-%20User-Level%20Threads) · Individual project
 
-![Example schedule: tasks A, B and C take turns on one processor, then each resumes in order.](docs/figures/threads.png)
+I implemented a preemptive scheduler that lets multiple tasks share one operating system thread. A virtual timer sets the length of each turn. When it expires, the scheduler saves the running task’s state with `sigsetjmp` and restores the next task’s state with `siglongjmp`.
 
-I built a threading library that gives each task a turn on the processor. A timer interrupts the running task, and the library saves its place before starting the next one. In this example, A resumes after B and C. A sleeping or blocked task skips its turn until it is ready again.
+The library supports creating, blocking, resuming, putting to sleep and terminating threads. It tracks sleep and blocking separately, so a thread whose sleep time has expired still waits if it remains blocked. The library temporarily masks the timer signal while changing the scheduling queues to prevent interruptions during an update.
 
 [Code](Operating%20Systems%20-%20Ex%202%20-%20User-Level%20Threads/code) · [↑ Overview](#huji-coursework)
 
 <a name="project-4"></a>
 
-## 4. One missing value
+## 4. s-Java Static Verifier
 
-**[s-Java Verifier](Object-Oriented%20Programming%20-%20Ex%205%20-%20s-Java%20Verifier)** · Object-Oriented Programming · Ex 5 · Java
+**Java** · [Object-Oriented Programming · Ex 5](Object-Oriented%20Programming%20-%20Ex%205%20-%20s-Java%20Verifier) · Team project
 
-![Example: copying an uninitialized score is rejected. Giving score the value 12 first makes the assignment valid.](docs/figures/verifier.png)
+We developed a static checker for s-Java, a simplified Java language. It reads source files without executing them and detects errors such as using a variable before assigning it a value, changing a fixed value or passing the wrong type of argument to a method.
 
-Both examples declare a variable called `score`. Only the second gives it a value before copying it. We built a checker for a simplified version of Java that tracks where variables are visible, whether they have values and whether the types passed to a method match what it expects.
+The checker reads each file twice. The first pass collects global variables. The second tracks local scopes, checks statements and records method calls. Once all method definitions are available, it checks each call against the expected inputs. This allows a method to be called before its definition appears in the file.
+
+The checker reports three outcomes: `0` for valid code, `1` for invalid code and `2` for a file or input error.
 
 [Code](Object-Oriented%20Programming%20-%20Ex%205%20-%20s-Java%20Verifier/code) · [Class diagram](Object-Oriented%20Programming%20-%20Ex%205%20-%20s-Java%20Verifier/pdf/Object-Oriented%20Programming%20-%20Ex%205%20-%20s-Java%20Verifier.pdf) · [↑ Overview](#huji-coursework)
 
 <a name="project-5"></a>
 
-## 5. When does more training stop helping?
+## 5. Stable Diffusion Personalization
 
-**[Stable Diffusion](Image%20Processing%20-%20Ex%205%20-%20Stable%20Diffusion%20Personalization)** · Image Processing · Ex 5 · Python, PyTorch
+**Python, PyTorch, DreamBooth, LoRA** · [Image Processing · Ex 5](Image%20Processing%20-%20Ex%205%20-%20Stable%20Diffusion%20Personalization) · Individual project
+
+I fine-tuned Stable Diffusion to generate a specific bottle in new settings. I compared different training sets and saved versions of the model at several points during training, using the same prompt to evaluate each one.
 
 ![A training image of a bottle followed by generated examples after 100, 500 and 1,000 training steps.](docs/figures/training.png)
 
-I used DreamBooth and LoRA to adapt Stable Diffusion to a particular bottle. At 100 steps, the model produced a generic bottle. At 500, it captured the shape in a new setting. By 1,000, it was copying details like the sticker on the cap. The same prompt made the differences easier to see.
+At **500 training steps**, the model reproduced the bottle’s shape in a new setting. At 100 steps it produced a generic bottle, while at 1,000 it began copying details from the training images, including the sticker on the cap.
 
 [Notebook](Image%20Processing%20-%20Ex%205%20-%20Stable%20Diffusion%20Personalization/code/personalization.ipynb) · [PDF](Image%20Processing%20-%20Ex%205%20-%20Stable%20Diffusion%20Personalization/pdf/Image%20Processing%20-%20Ex%205%20-%20Stable%20Diffusion%20Personalization.pdf) · [↑ Overview](#huji-coursework)
 
 <a name="project-6"></a>
 
-## 6. Five words, two workers, one count
+## 6. Multithreaded MapReduce Framework
 
-**[MapReduce](Operating%20Systems%20-%20Ex%203%20-%20MapReduce)** · Operating Systems · Ex 3 · C++
+**C++, threads, mutexes, atomics** · [Operating Systems · Ex 3](Operating%20Systems%20-%20Ex%203%20-%20MapReduce) · Individual project
 
-![Illustrative word count: split five words between workers, group identical words, then count three reds and two blues.](docs/figures/mapreduce.png)
+I built a framework that splits a data processing job across multiple worker threads. Each worker processes part of the input and sorts its own intermediate results. The framework then groups items with matching keys and distributes the groups to workers for the final calculation.
 
-Imagine two workers counting words in separate parts of a document. Both can find the same word. My MapReduce framework groups those matches before combining the counts. The key engineering problem was timing: workers have to finish sorting before the program can safely group their results.
+I used synchronization barriers to keep workers from advancing before the previous stage finished. Mutexes protect the shared work queue and output, while atomic counters let the caller track progress during each stage.
 
 [Code](Operating%20Systems%20-%20Ex%203%20-%20MapReduce/code) · [↑ Overview](#huji-coursework)
 
 <a name="project-7"></a>
 
-## 7. What disappears when a picture gets smaller?
+## 7. Grayscale Image Compression
 
-**[Image Codec](Advanced%20Signal%20Processing%20-%20Ex%204%20-%20Image%20Codec)** · Advanced Signal Processing · Ex 4 · MATLAB
+**MATLAB** · [Advanced Signal Processing · Ex 4](Advanced%20Signal%20Processing%20-%20Ex%204%20-%20Image%20Codec) · Team project
+
+We built an image encoder and decoder that divide a grayscale image into 8 × 8 blocks. A discrete cosine transform separates broad changes in brightness from fine details. Rounding the resulting values reduces the amount of data needed to store each block.
 
 ![Original and compressed images of a cat. Fine detail is lost around the paw and patterned background.](docs/figures/compression.png)
 
-Look at the paw and the pattern in the upper left. We divided the image into 8 × 8 blocks and rounded the numbers describing the patterns in each block. This saved space at the cost of fine detail. We measured that tradeoff against JPEG, which preserved more detail at a similar size in our tests.
+We compared file size in bits per pixel with reconstruction quality measured by PSNR. JPEG preserved more detail at similar sizes in our tests. Within our implementation, storing brightness differences between neighboring blocks improved quality at a given size.
 
 [Code](Advanced%20Signal%20Processing%20-%20Ex%204%20-%20Image%20Codec/code) · [PDF](Advanced%20Signal%20Processing%20-%20Ex%204%20-%20Image%20Codec/pdf/Advanced%20Signal%20Processing%20-%20Ex%204%20-%20Image%20Codec.pdf) · [↑ Overview](#huji-coursework)
 
 <a name="project-8"></a>
 
-## 8. Two neighbors stored far apart
+## 8. Virtual Memory Manager
 
-**[Virtual Memory](Operating%20Systems%20-%20Ex%204%20-%20Virtual%20Memory)** · Operating Systems · Ex 4 · C++
+**C++** · [Operating Systems · Ex 4](Operating%20Systems%20-%20Ex%204%20-%20Virtual%20Memory) · Team project
 
-![Example page table: consecutive pages 5 and 6 are stored in physical frames 2 and 9.](docs/figures/pages.png)
+We implemented address translation for a simulated memory system. A multilevel page table maps the addresses a program uses to the physical memory slots that hold its data. The manager creates missing tables as it walks through the address.
 
-A program sees pages 5 and 6 side by side. In this example, the computer stores them in slots 2 and 9. We implemented the lookup that connects those two views. When memory fills up, the simulator looks for a reusable slot before choosing a page to move out.
+When a page needs space, the manager first looks for an empty table it can reuse, then for an unused slot. If both searches fail, it evicts the page farthest from the requested page in a circular ordering of page numbers. It updates the old mapping and restores the requested data before completing the read or write.
 
 [Code](Operating%20Systems%20-%20Ex%204%20-%20Virtual%20Memory/code) · [↑ Overview](#huji-coursework)
 
 <a name="project-9"></a>
 
-## 9. Can the receiver still find the message?
+## 9. Digital Communications System
 
-**[Digital Communications](Advanced%20Signal%20Processing%20-%20Ex%203%20-%20Digital%20Communications)** · Advanced Signal Processing · Ex 3 · MATLAB
+**MATLAB** · [Advanced Signal Processing · Ex 3](Advanced%20Signal%20Processing%20-%20Ex%203%20-%20Digital%20Communications) · Team project
+
+We built a transmitter and receiver and tested how reliably they transferred a sequence of bits as noise increased. We compared pulse shapes and added a known sequence at the beginning of each message so the receiver could locate its starting point.
 
 ![Received signals at two noise levels. The start of the transmission is easy to see on the left and hidden by noise on the right.](docs/figures/noise.png)
 
-On the left, you can see when the transmission starts. On the right, noise hides that boundary. We built a transmitter and receiver, added a known pattern to help the receiver find the start, and counted how many bits it read incorrectly as we changed the noise level.
+The plots show the received signal under two noise conditions. We measured the fraction of incorrectly recovered bits at each noise level and compared the receiver’s performance with and without timing information.
 
 [Code](Advanced%20Signal%20Processing%20-%20Ex%203%20-%20Digital%20Communications/code) · [PDF](Advanced%20Signal%20Processing%20-%20Ex%203%20-%20Digital%20Communications/pdf/Advanced%20Signal%20Processing%20-%20Ex%203%20-%20Digital%20Communications.pdf) · [↑ Overview](#huji-coursework)
 
 <a name="project-10"></a>
 
-## 10. Why rolling a six can send you backward
+## 10. Generic Markov Chain Library
 
-**[Markov Chain](C%20and%20C%2B%2B%20Programming%20-%20Ex%203b%20-%20Generic%20Markov%20Chain)** · C and C++ Programming · Ex 3b · C
+**C** · [C and C++ Programming · Ex 3b](C%20and%20C%2B%2B%20Programming%20-%20Ex%203b%20-%20Generic%20Markov%20Chain) · Individual project
 
-![Two possible moves from square 7. A roll of one leads to a ladder up to 30; a roll of six leads to a snake down to 4.](docs/figures/board.png)
+I built a reusable library for choosing the next state in a sequence based on the current state. It stores the possible transitions and their frequencies. Each application supplies functions for copying, comparing, printing and freeing its own data.
 
-From square 7, rolling a one takes the player to a ladder. Rolling a six lands on a snake. I built a C library that chooses the next step from the current state. The same library generates short messages by choosing the next word based on how often it followed the current word in sample text.
+I used the library in two programs. A text generator learns how often one word follows another in a sample document. A Snakes and Ladders simulator uses dice rolls and the board layout to define the possible moves. Both programs use the same transition logic without requiring the library to know how words or board positions are stored.
 
 [Code](C%20and%20C%2B%2B%20Programming%20-%20Ex%203b%20-%20Generic%20Markov%20Chain/code) · [↑ Overview](#huji-coursework)
 
 <a name="project-11"></a>
 
-## 11. Finding the frequency with the strongest response
+## 11. RC, RL and RLC Circuit Measurements
 
-**[Circuit Measurements](Physics%20Lab%20-%20Lab%20-%20RC%2C%20RL%20and%20RLC%20Circuit%20Measurements)** · Physics Lab · Oscilloscope
+**Oscilloscope, frequency response analysis** · [Physics Lab](Physics%20Lab%20-%20Lab%20-%20RC%2C%20RL%20and%20RLC%20Circuit%20Measurements) · Team project
+
+We measured how resistor, capacitor and inductor circuits respond to changes in voltage and frequency. We used oscilloscope traces to estimate charging and discharge times, then compared measured frequency responses with theoretical predictions.
 
 ![An oscilloscope trace of a charging capacitor and a plot comparing measured and predicted circuit response.](docs/figures/circuit.png)
 
-We varied the input frequency and measured the voltage across a resistor. The circuit produced its strongest response at **24 kHz**, close to the **23.21 kHz** predicted from the component values. The peak on the right shows where the response was strongest.
+The RLC circuit reached its highest measured output at **24 kHz**, compared with the predicted resonance frequency of **23.21 kHz**.
 
 [PDF](Physics%20Lab%20-%20Lab%20-%20RC%2C%20RL%20and%20RLC%20Circuit%20Measurements/pdf/Physics%20Lab%20-%20Lab%20-%20RC%2C%20RL%20and%20RLC%20Circuit%20Measurements.pdf) · [↑ Overview](#huji-coursework)
