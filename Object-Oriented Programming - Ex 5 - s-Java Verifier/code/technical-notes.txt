@@ -1,0 +1,74 @@
+=====================================================================
+========================== The first regex ==========================
+=====================================================================
+private static final String METHOD_DECLARATION_REGEX = "^\\s*void\\s+(\\w+)\\s*\\(\\s*(" +
+        "(\\s*final\\s+)?" + ALL_POSSIBLE_TYPES_REGEX + "\\s+\\w+(\\s*,\\s*(final\\s+)?" +
+        ALL_POSSIBLE_TYPES_REGEX + "\\s+\\w+)*" + ")?\\s*\\)\\s*\\{\\s*$";
+
+private static final String ALL_POSSIBLE_TYPES_REGEX = "(" +boolean + "|" +String + "|"
+    +char + "|" +int + "|" +double + ")";
+
+
+This is a regex that checks if a given line is a method declaration line.
+
+""^\\s*void\\s+":
+    this part checks if the line starts with void without taking into account spaces before
+    and after the void keyword.
+
+"(\\w+)\\s*\\(\s*":
+    after the method keyword appears the method's name. this part insures that the method name
+    is \\w which means a word in the the alphabet(note it is later checked that the method name
+    does not start underscore or digit). after that there should be an opening bracket '(',
+    taking into account that can be as many spaces as possible. after that comes the part of
+    the arguments
+
+"(\\s*final\\s+)?":
+    the method might have parameters which can be declared final. this part insures that the can
+    with as much spaces as possible (the + sign insures that there has to be at least one).
+
+
+"ALL_POSSIBLE_TYPES_REGEX" + "\\s+\\w+:
+    after that comes the type of the param which can be one of ALL_POSSIBLE_TYPES_REGEX that
+    are mentioned above, this insures that the type of the var is one of the valid types.
+    again there can  be many spaces after the type.
+
+"(\\s*,\\s*(final\\s+)?" + ALL_POSSIBLE_TYPES_REGEX + "\\s+\\w+)":
+    repeating the same idea, other parameters that can appear in the same form.
+    the symbol "*" at the end, allows for for other parameters to appear (with infinite amount)
+    and also not appear at all.
+
+")?\\s*\\)\\s*\\{\\s*$":
+    It is responsible for the closet bracket ')', and the '{', with as many spaces.
+    the $ sign ata the end makes sure that this marks the end of the line.
+
+
+    Note:
+     - we extract the method parameters using the groups that we defined using ( ).
+     - after extracting the method parameters. we then take the extracted value and check if it is
+      a valid value for a method parameter. using a different regex.
+
+
+
+=====================================================================
+========================== The second regex =========================
+=====================================================================
+private static final String CONDITION_REGEX = "\\s*" + CONDITION_KEYWORDS +
+    "\\s*\\(([^\\)]+)\\)\\s*\\{";
+
+private static final String CONDITION_KEYWORDS = "(if|while)";
+
+This is a regex that checks if a given line is a condition line.
+
+"\\s* CONDITION_KEYWORDS":
+    this check the the line start with if/while. as many spaces on the left side.
+
+"\\s*\\(([^\\)]+)\\)\\s*\\{":
+    this regex check that there is an opening bracket "(" after the the condition keyword.
+    after that there must be a minimum of one(the + sign) variable or simple value(boolean
+    expression) after that a closing bracket ")" and then the condition start bracket "{".
+    \\s that appears multiple times allows for as many spaces (*).
+
+    Note:
+     - we extract the boolean expression using the groups that we defined using ( ).
+     - after extracting the boolean expressions. we then take the extracted value and check if it is
+      a valid condition boolean expression. using a different regex.

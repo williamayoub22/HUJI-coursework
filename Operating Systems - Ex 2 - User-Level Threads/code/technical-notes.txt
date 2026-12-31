@@ -1,0 +1,103 @@
+Q1:
+Describe what the functions sigsetjmp and siglongjmp do?
+- sigsetjmp(jmp_buf env, int savemask):
+    This function saves the current environment (sp, pc, and other registers) into the
+    provided env pointer, giving a snapshot of the current program state.
+    On its first call, it returns zero, but when void siglongjmp(env, val) is called,
+    the return value of sigsetjmp will be val.
+
+- siglongjmp(sigjmp_buf env, int val):
+    After saving the environment using sigsetjmp, siglongjmp allows us to return to the
+    snapshot we took of the environment’s state. It restores the pc, sp, and other
+    registers, enabling us to continue from where sigsetjmp was called.
+    The parameter val determines what the return value of sigsetjmp will be.
+
+Describe how sigsetjmp and siglongjmp affect masking.
+- sigsetjmp(jmp_buf env, int savemask):
+    If savemask is non-zero, it saves the current signal mask
+    (set of blocked signals) into env . Otherwise, it does not save
+    the signal mask.
+
+- siglongjmp(sigjmp_buf env, int val):
+    If the savemask was saved in sigsetjmp, it will restore the saved signal mask
+    when siglongjmp is called. If no signal mask was saved, siglongjmp will not
+    alter the signal mask and will continue with old one (before the jump).
+
+
+
+Q2:
+Describe one general use of user-level threads and explain why user-level threads are a
+reasonable choice for your example.
+
+i am a fan of multiplayer video games.
+One general use of user-level threads is in multiplayer video game servers.
+These servers manage game parameters such as player positions and health.
+The server must send updates to each player (client) about other players' states.
+A good implementation can use user-level threads, where each thread handles
+sending packets to a specific player.
+
+why user level threads are a good for this?
+User-level threads are a reasonable choice here because a player with a slow
+internet connection could bottleneck the system if threads are not used.
+By assigning a thread to each player, the server can allocate a specific amount
+of time to each player, ensuring smooth gameplay for others without being
+delayed by one slow connection.
+
+Using user-level threads instead of kernel-level threads makes sense here because
+they are managed by the application, making them lighter and enabling faster
+context switching compared to kernel-level threads.
+
+
+
+Q3:
+advantages:
+    - isolation: each process operates within its own resources (address space),
+      preventing websites from exploiting other processes and protecting sensitive info.
+    - independence: processes don't share resources, allowing true parallelism.
+      Multiple tabs can run side by side on different CPU cores.
+      This also allows for independent signal masking for each process.
+
+disadvantages:
+    - overhead: processes have higher overhead compared to kernel-level threads,
+      requiring more memory and system resources.
+    - limited sharing: sometimes we need to share information between processes,
+      and because kernel-level threads share resources, they would be a better choice.
+    - multithreading: some CPUs support multithreading within cores, but processes
+      cannot take advantage of these threads as efficiently as kernel-level threads.
+
+
+
+Q4:
+
+Keyboard:
+    When keys are pressed on the keyboard, hardware interrupts are generated,
+    pausing the current process execution. The OS handles these interrupts by
+    sending the appropriate signal for each key to the shell. The shell's default
+    handlers for these key signals write the corresponding characters to the terminal window.
+
+Enter:
+    When the Enter key is pressed, a hardware interrupt occurs as before. However,
+    this time the OS handles it differently by sending a SIGTERM signal to the process
+    with the specified PID.
+    the handler also writes \n to the terminal same as the keys before.
+
+Program:
+    When the program receives the kill signal, it executes the function set to handle
+    the signal. In C/C++, the sigaction function can define the handler. If no custom
+    handler is set, the default handler is used. For SIGTERM, the default action is for
+    the process to terminate itself using exit() (with an error code based on the signal).
+
+
+
+Q5:
+
+real time:
+    - the actual time that passes, measured in seconds.
+    - example: measuring how long it takes for a user to complete a file download,
+      including waiting and processing time.
+
+virtual time:
+    - the time a process spends running on the CPU, measured in program +units,
+      such as the number of quanta (like in the practical ex) the process has used.
+    - example: when switching between threads, we track how much CPU time each thread
+      was run.

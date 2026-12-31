@@ -1,0 +1,95 @@
+What trends or patterns do you observe in the graph?
+
+*Trends of random access*:
+    - When the allocated arr_size is less than L1, the whole array fits in the L1 cache.
+      We observe that both the random access and sequential access have roughly the same
+      time. This time is determined by the latency of fetching data from L1 cache.
+
+
+    - Transition from L1 to L2 (and until we reach L3):
+        * When approaching the graph from the right side of L1 (array size is slightly larger
+          than L1), we see a monotonically increasing time function that doesn't sharply
+          increase. This is because more and more elements are being allocated in L2, but
+          some of the array still fits in L1.
+
+        * When the array size approaches L2 from the left (still fits in L2 but almost fills
+          all of L2), we see that the function starts to flatten (slope approaches zero). This
+          is because we are always fetching data from L2. The time that we converge into
+		  is determined by the latency of fetching data from L2 cache.
+
+    - The transition from L2 to L3 is similar to that of L1 to L2 but when approaching
+	  L3 from the left we see that the line flattens more promenently.
+
+    - When the array is significantly larger than L3, we see that the function starts to
+      flatten (slope approaches zero). This is because most of the array fits into RAM, and
+      we are frequently looking for elements in RAM. The time we converge into is determined
+	  by the latency of fetching data from RAM cache.
+
+*Trends of sequential access*:
+    - The average time is around 1.5ns and only slightly increases (as a function of array size).
+
+Do the results meet your expectations? If not, what discrepancies do you notice?
+    - As expected, the sequential access takes significantly less time than the random
+      access. This is because the cache is optimized to use spatial locality (if we accessed
+      an element, we probably will access its neighbors).
+
+    - There are a few dips in the random access graph that don't meet our expectations
+      (e.g., between L2 and L3). We expect that the larger the array, the more cache levels
+      it would be stored in, and it would make sense to not see the sharp dips. If we increased
+      the repetition, we would probably have gotten rid of the dips, but it would have taken
+      a lot of time to run the program.
+	  these dips can be also caused by the way cache is accessed (hits and misses).
+
+    - Other expected results are explained in the previous question. For example:
+        * The fact that when the array size becomes larger than L3, the time will converge
+          to a time that is determined by the latency of fetching data from RAM.
+        * When all of the array is in L1, the function is almost constant.
+        * A monotonically increasing function after L1 and L2.
+
+Explain the differences in latency between random and sequential array access patterns.
+    - The cache is optimized to use spatial locality (if we accessed an element, we probably
+      will access its neighbors). So, when we choose to access an element's neighbor
+      (sequential), we would find it in lower cache levels. Whereas, when we access elements
+      randomly, it's less probable that the random element is in lower(smaller) cache levels.
+
+    - The cache uses a "hardware prefetching" feature, wherein the CPU tries to predict which
+      cache lines will be needed even before they are requested. It is harder for hardware
+      prefetching to work when we are using random access (can't predict).
+
+    - We can see in the graph that the performance of sequential access is much better than
+      random access and is always around the L1 access time.
+
+Discuss how the various cache levels influence the measured latency.
+    - The smaller the cache, the less time it takes to fetch the data.
+
+    - When we can predict the next memory access, the computer places the relevant data
+      in smaller cache so it is faster to fetch. This can be seen in the sequential case.
+
+    - Even when using L2 cache, we still see that L1 is being used (and is effective).
+      This can be seen in random access between L1 and L2, where we observe that the function
+      is monotonically increasing and doesn't increase sharply into a constant that is
+      characterized by the time it takes to fetch data from L2. This is because we still store
+      some of the data in L1.
+
+
+
+Bonus:
+
+in my case the threshold is 1536MB
+
+what happens between the L3 cache size and the estimated threshold?
+	- as explained above between L3 and page evection threshold the time function
+	  is a montonically increasing funciton that flattens(converges to a certain time),
+	  and this time is determinedby the time it takes to fetch data from RAM (with larger
+	  arrays we are fetching more and more data from the RAM).
+	- we can see this in the flat part between L3 and the threshold.
+	
+what happens after threshold?
+	- when passing the threshold we start to see a spike, this spike is caused by an extra
+	  RAM memory read (page table calculation). that is because when passing the threshold the page table
+	  (virtual adresses of memory) no longer fits in L3 and start to see 2 RAM reads
+	- we can see this after the last threshold in the graph
+	
+	- It's worth noting that the increase in the graph isn't very sharp,
+	  but since it's on a logarithmic scale, even a small change represents
+	  a significant difference.
